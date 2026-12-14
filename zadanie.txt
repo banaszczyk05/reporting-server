@@ -1,0 +1,12 @@
+Dany jest algorytm szybkiego sortowania z wyborem elementu środkowego w
+połowie sortowanego ciągu liczb. Program sortuje liczby generowane losowo z przedziału
+od 0 do n-1 , których jest dokładnie n różnych liczb. Należy napisać program, który czyta
+ze zbioru "dane3.txt" wymiar zadania i zapisuje w zbiorze "wynik.3" wszystkie ciągi
+liczbowe, dla których algorytm działa w czasie O(n2).
+
+Wejście.
+Pierwszy i jedyny wiersz zawiera jedną dodatnią liczbę określającą wymiar zadania.
+
+Wyjście.
+Kolejne wiersze zawierają ciągi liczb oddzielone spacjami, które dają przy szybkim
+sortowaniu złożoność czasową O(n2).
