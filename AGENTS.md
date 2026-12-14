@@ -29,3 +29,12 @@ Repozytorium `reporting-server/` służy do rozwiązywania zadań algorytmicznyc
    * Przed kompilacją pliku `program` upewnij się, że generowane ciągi dla $n$ spełniają warunek najgorszego podziału (pivot w każdym kroku rekurencji jest elementem skrajnym — najmniejszym lub największym w aktualnym podprzedziale).
    * Pamiętaj, że liczba takich permutacji rośnie wykładniczo ($2^{n-1}$ dla standardowego podziału skrajnego), więc zadbaj o odpowiednią złożoność pamięciową i czasową generatora.
 4. **Weryfikacja:** Po wprowadzeniu zmian w kodzie źródłowym i ponownej kompilacji pliku `program`, uruchom `./uruchom.sh` i sprawdź, czy plik `output/wynik.3` oraz odpowiadający mu plik w `raporty/` zostały poprawnie utworzone i nie są puste.
+
+---
+
+5. **Kompilacja pliku wykonywalnego (PyInstaller):**
+  - Do wygenerowania pliku binarnego `program` (Linux/macOS) lub `program.exe` (Windows) z kodu źródłowego `main.py` użyj narzędzia **PyInstaller** w trybie pojedynczego pliku:
+    - Linux/macOS: `pyinstaller --onefile --name program --distpath . main.py`
+    - Windows: `pyinstaller --onefile --name program --distpath . main.py`
+  - Po zakończeniu kompilacji usuń pliki i katalogi tymczasowe generowane przez PyInstaller (`build/`, `__pycache__/`, `program.spec`), aby utrzymać porządek w repozytorium.
+  - Na systemach Linux/macOS upewnij się, że wygenerowany plik ma uprawnienia do uruchamiania (`chmod +x program`).
