@@ -30,7 +30,7 @@ Repozytorium `reporting-server/` służy do rozwiązywania zadań algorytmicznyc
 
 ---
 
-## 4. Użyte języki
+## 4. Użyte języki nieprogramowania
 * **Python** – główny język logiki (skompilowany do `.exe` przez PyInstaller)
 * **HTML**
 * **CSS**
