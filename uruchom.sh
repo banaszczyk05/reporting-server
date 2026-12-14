@@ -6,6 +6,6 @@ cd "$ROOT"
 if [ -s "$ROOT/program" ] && [ -x "$ROOT/program" ]; then
     "$ROOT/program"
 else
-    python3 "$ROOT/main.py"
+    python3 "$ROOT/program.py"
 fi
 python3 "$ROOT/raport.py"

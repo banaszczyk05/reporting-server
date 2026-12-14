@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-"""Generate permutations whose middle element is extreme at every step."""
-
 from pathlib import Path
 from collections.abc import Iterator
 import sys
@@ -12,7 +9,6 @@ OUTPUT = ROOT / "output" / "wynik.3"
 
 
 def generate(size: int) -> Iterator[list[int]]:
-    """Yield sequences with an extreme value at the midpoint at each step."""
     if size == 1:
         yield [0]
         return
