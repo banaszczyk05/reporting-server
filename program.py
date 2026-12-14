@@ -4,8 +4,8 @@ import sys
 
 
 ROOT = Path(sys.executable if getattr(sys, "frozen", False) else __file__).resolve().parent
-INPUT = ROOT / "input" / "dane3.txt"
-OUTPUT = ROOT / "output" / "wynik.3"
+INPUT = ROOT / "input"
+OUTPUT = ROOT / "output"
 
 
 def generate(size: int) -> Iterator[list[int]]:
@@ -21,17 +21,24 @@ def generate(size: int) -> Iterator[list[int]]:
 
 
 def main() -> None:
-    try:
-        n = int(INPUT.read_text(encoding="utf-8").strip())
-    except (OSError, ValueError) as error:
-        raise SystemExit(f"Nie można odczytać dodatniego n z {INPUT}: {error}") from error
-    if n < 1:
-        raise SystemExit("n musi być dodatnie")
+    inputs = sorted(INPUT.glob("dane*.txt"))
+    if not inputs:
+        raise SystemExit(f"Brak plików {INPUT}/dane*.txt")
 
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    with OUTPUT.open("w", encoding="utf-8") as result:
-        for sequence in generate(n):
-            result.write(" ".join(map(str, sequence)) + "\n")
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    for source in inputs:
+        index = source.stem.removeprefix("dane")
+        result_path = OUTPUT / f"wynik.{index}"
+        try:
+            n = int(source.read_text(encoding="utf-8").strip())
+        except (OSError, ValueError) as error:
+            raise SystemExit(f"Nie można odczytać dodatniego n z {source}: {error}") from error
+        if n < 1:
+            raise SystemExit(f"n w {source} musi być dodatnie")
+
+        with result_path.open("w", encoding="utf-8") as result:
+            for sequence in generate(n):
+                result.write(" ".join(map(str, sequence)) + "\n")
 
 
 if __name__ == "__main__":

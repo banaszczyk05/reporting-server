@@ -12,7 +12,8 @@ Repozytorium `reporting-server/` służy do rozwiązywania zadań algorytmicznyc
 * `raport.py` — skrypt w języku Python parsujący dane z `input/` oraz `output/` i budujący pliki w `raporty/`.
 * `uruchom.sh` — główny skrypt powłoki koordynujący wykonanie programu oraz generowanie raportu.
 * `program.py` — główny kod źródłowy aplikacji (skompilowany później do pliku `program` lub `program.exe`).
-* `.gitignore`.
+* `.gitignore` — plik określający jakie pliki ma pominąć GIT.
+* `PROGRAM.md` — plik z instrukcją jak utworzyć pliki wykonywalne.
 
 ---
 
