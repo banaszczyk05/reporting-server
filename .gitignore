@@ -1,0 +1,31 @@
+# Artefakty budowania PyInstaller
+build/
+dist/
+*.spec
+program
+,
+
+# Środowisko i cache Pythona
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# Pliki tymczasowe LaTeX (jeśli kompilujesz raport3.tex lokalnie)
+raporty/*.aux
+raporty/*.log
+raporty/*.out
+raporty/*.toc
+raporty/*.fls
+raporty/*.fdb_latexmk
+raporty/*.synctex.gz
+
+# Edytory i system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
