@@ -12,7 +12,7 @@ Repozytorium `reporting-server/` służy do rozwiązywania zadań algorytmicznyc
 * `raport.py` — skrypt w języku Python parsujący dane z `input/` oraz `output/` i budujący pliki w `raporty/`.
 * `uruchom.sh` — główny skrypt powłoki koordynujący wykonanie programu oraz generowanie raportu.
 * `main.py` — główny kod źródłowy aplikacji (skompilowany później do pliku `program` lub `program.exe`).
-* 
+
 ---
 
 ## 2. Specyfikacja bieżącego zadania (`zadanie.txt`)
