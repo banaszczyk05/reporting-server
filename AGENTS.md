@@ -27,3 +27,11 @@ Repozytorium `reporting-server/` służy do rozwiązywania zadań algorytmicznyc
    * Przed kompilacją pliku `program` upewnij się, że generowane ciągi dla $n$ spełniają warunek najgorszego podziału (pivot w każdym kroku rekurencji jest elementem skrajnym — najmniejszym lub największym w aktualnym podprzedziale).
    * Pamiętaj, że liczba takich permutacji rośnie wykładniczo ($2^{n-1}$ dla standardowego podziału skrajnego), więc zadbaj o odpowiednią złożoność pamięciową i czasową generatora.
 4. **Weryfikacja:** Po wprowadzeniu zmian w kodzie źródłowym i ponownej kompilacji pliku `program`, uruchom `./uruchom.sh` i sprawdź, czy plik `output/wynik.3` oraz odpowiadający mu plik w `raporty/` zostały poprawnie utworzone i nie są puste.
+
+---
+
+## 4. Użyte języki
+* **Python** – główny język logiki (skompilowany do `.exe` przez PyInstaller)
+* **HTML**
+* **CSS**
+* **LaTeX**
