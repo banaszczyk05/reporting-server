@@ -79,77 +79,145 @@
 
 \begin{document}
 	
-	\title{Nazwa Przedmiotu\\\small{dokumentacja projektu XYZ}}
-	\author{Imię Nazwisko, grupa XYZ}
+	\title{Języki Skryptowe\\\small{dokumentacja projektu reporting-server}}
+	\author{Mateusz Banaszczyk, grupa 3/5}
 	\date{\today}
 
 	\maketitle
 	\newpage
 	\section*{Część I}
 	\subsection*{Opis programu}
-	Treść zadania.
+	Dany jest algorytm szybkiego sortowania, który jako pivot wybiera element znajdujący się na środkowej pozycji sortowanego ciągu. Program generuje permutacje liczb $0,1,\ldots,n-1$, dla których kolejne pivoty są skrajnymi elementami podciągów. W takim przypadku jedna część po podziale jest pusta, a druga zawiera $n-1$ elementów, co prowadzi do czasu $O(n^2)$.
 	\subsection*{Instrukcja obsługi}
-	Jak uruchomić program, jak wyglądają dane. Mile widziana wizualizacja gry, wyników z punku widzenia aplikacji itd. 
+	Program wymaga Python 3. Uruchomienie poleceniem \texttt{python3 program.py} przetwarza pliki z katalogu \texttt{input} i zapisuje wyniki w \texttt{output}. Pliki wejściowe nazywają się \texttt{daneX.txt}, gdzie \texttt{X} jest identyfikatorem wyniku, i zawierają jedną dodatnią liczbę całkowitą $n$. Każdy wiersz pliku wynikowego zawiera jedną permutację, z liczbami oddzielonymi spacjami. Przykładowo \texttt{dane3.txt} daje plik \texttt{output/wynik.3}.
 	\subsection{Instrukcja wdrożenia}
+	Do uruchomienia wersji źródłowej wystarczy Python 3; program korzysta wyłącznie z biblioteki standardowej. Katalog \texttt{output} jest tworzony automatycznie. Dostępne są również pliki wykonywalne \texttt{program} dla Linuxa i \texttt{program.exe} dla Windows. Instrukcje budowania ich za pomocą PyInstaller znajdują się w \texttt{PROGRAM.md}.
 	\subsection*{Dodatkowe informacje}
-	Wymagania, podział pracy itd.
+	Każdy wynikowy wiersz jest permutacją zbioru $\{0,1,\ldots,n-1\}$ bez powtórzeń. Program odczytuje wszystkie pliki pasujące do wzorca \texttt{dane*.txt}. Projekt zawiera generator \texttt{program.py}, pomocniczy skrypt raportujący \texttt{raport.py}, katalogi wejściowe i wynikowe oraz pliki wykonywalne.
 	\newpage
 	\section*{Część II}
 	\subsection*{Opis działania} 
-	Tutaj uwzględniamy część matematyczną. Opisujemy całą teorię np.:
-	dla zadania związanego z sieciami neuronowymi - opisujemy całą budowę, algorytm uczenia i wszystkie wzory. Wzory należy numerować, czyli:
- \begin{equation}
-     y=ax+b,
- \end{equation}
- gdzie $a$, $b$ to współczynniki.
- Dla zadania związanego z kombinatoryką opisujemy całą teorię kombinatoryczną potrzebną do zrozumienia zadania (mile widziany przykład obliczeniowy).
+	Jeśli pivot jest najmniejszym lub największym elementem podciągu długości $k$, po podziale pozostaje do sortowania jeden podciąg długości $k-1$. Praca na danym poziomie jest proporcjonalna do $k$, więc najgorszy przypadek spełnia rekurencję
+	\begin{equation}
+	T(n)=T(n-1)+cn,\qquad T(0)=T(1)=d,
+	\end{equation}
+	gdzie $c,d$ są stałymi. Suma kosztów poziomów daje $T(n)=\Theta(n^2)$. Dla zrównoważonych podziałów rekurencja $T(n)=2T(n/2)+cn$ prowadzi do $\Theta(n\log n)$.
+
+	Konstrukcja zaczyna się od ciągu $[0]$. Dla rozmiaru $k$ nowy element jest wstawiany na indeksie $m=\lfloor k/2\rfloor$, czyli na pozycji wybieranej jako pivot. Wariant pierwszy wstawia maksimum $k-1$; wariant drugi zwiększa wartości poprzedniego ciągu o jeden i wstawia minimum $0$. Po usunięciu skrajnego pivota pozostałe elementy zachowują poprzedni ciąg, co pozwala powtarzać argument rekurencyjnie. Każdy ciąg daje dwa kolejne, zatem liczba wyników spełnia
+	\begin{equation}
+	P(1)=1,\qquad P(n)=2P(n-1),\qquad P(n)=2^{n-1}.
+	\end{equation}
 	
 	
 	
 	\subsection*{Algorytmy}
-	Tutaj opisujemy rozwiązanie zadania. Dla przedmiotu programowanie będzie to wykorzystanie matematyki z poprzedniego zadania itd. Dla SSI będzie to ogólne działanie przetwarzania danych w oparciu o modele matematyczne z poprzedniego zadania. 
+	Generator rozpoczyna od permutacji $[0]$. Dla każdego kolejnego rozmiaru przechodzi po dotychczasowych ciągach i tworzy dwa warianty przez wstawienie minimum lub maksimum na środkowej pozycji. Wynikowe ciągi zapisuje po jednym w wierszu. Sam program nie sortuje danych; konstruuje permutacje powodujące najgorszy przypadek opisanego wyboru pivota.
 	
 	
 	Pseudokod tworzymy w \LaTeX. Przykład:\\
 	\begin{algorithm}[H]
-		\KwData{Dane wejściowe liczba $k$}
-		\KwResult{Brak }
-		$i:=0$\;
-		\While{$i<k$}{
-			Drukuj na ekran liczbę $i$\;
-			\eIf{$i\%2==0$}{
-				Wydrukj informację, że liczba $i$ jest liczbą parzystą\;
-			}{
-				Wydrukj informację, że liczba $i$ nie jest liczbą parzystą\;
-			}
+	\KwData{Dodatnia liczba całkowita $n$}
+	\KwResult{Zbiór permutacji długości $n$ o skrajnym pivocie na każdym poziomie}
+	$S:=\{[0]\}$\;
+	\For{$k:=2$ \KwTo $n$}{
+		$S_{nowe}:=\emptyset$, $m:=\lfloor k/2\rfloor$\;
+		\ForEach{ciąg $s$ ze zbioru $S$}{
+			Dodaj kopię $s$ z wartością $k-1$ wstawioną na indeksie $m$ do $S_{nowe}$\;
+			Zwiększ każdą wartość kopii $s$ o jeden i wstaw $0$ na indeksie $m$\;
+			Dodaj otrzymany ciąg do $S_{nowe}$\;
 		}
-		\caption{Algorytm drukowania informacji o liczbie parzystej/nieprarzystej.}
+		$S:=S_{nowe}$\;
+	}
+	Zapisz każdy ciąg z $S$ w osobnym wierszu\;
+	\caption{Generowanie permutacji prowadzących do skrajnych podziałów w quicksort.}
 	\end{algorithm}
 
 	\subsection*{Bazy danych}
-	Sekcja wystepuje tylko w przypadku projektów bazodanowych.
-	
-	Należy pokazać przykładowe dane, które były wykorzystywane podczas uczenia klasyfikatorów.
-	
-	Strukturę bazy i relacje.
+	Nie dotyczy. Projekt nie używa bazy danych.
 	\subsection*{Implementacja systemu}
-	Opis, zasada i działanie programu ze względu na podział na pliki, nastepnie	funkcje programu wraz ze szczegółowym opisem działania (np.: formie pseudokodu, czy odniesienia do równania)
+	Plik \texttt{program.py} ustala katalog bazowy na podstawie położenia skryptu (lub pliku wykonywalnego PyInstaller), wyznacza katalogi wejściowy i wyjściowy oraz wyszukuje pliki \texttt{dane*.txt}. Z każdego odczytuje $n$. Funkcja \texttt{generate(n)} buduje wyniki iteracyjnie, tworząc dla każdego ciągu dwa warianty opisane w pseudokodzie. Wyniki zapisuje do \texttt{output/wynik.X}. Skrypt \texttt{raport.py} tworzy pliki LaTeX z liczbą i treścią wynikowych wierszy w katalogu \texttt{raporty}; nie jest potrzebny do pracy generatora.
+	Poniższy fragment realizuje dwa warianty konstrukcji: wstawienie nowego maksimum oraz przesunięcie wartości i wstawienie minimum.
 	\begin{lstlisting}
-	Tutaj wklejamy fragment kodu, ktory chcemy opisac 
-	(bez polskich znakow).
+	for seq in sequences:
+	    first = list(seq)
+	    first.insert(mid, size - 1)
+	    next_sequences.append(first)
+
+	    second = []
+	    for value in seq:
+	        second.append(value + 1)
+	    second.insert(mid, 0)
+	    next_sequences.append(second)
 	\end{lstlisting}
 	\subsection*{Testy}
-	Tutaj powinna pojawić się analiza uzyskanych wyników oraz wykresy/pomiary.
+	Dostępne dane przykładowe obejmują $n=1,2,3,4,5,6$. Liczby permutacji wynoszą kolejno $1,2,4,8,16,32$, zgodnie ze wzorem $2^{n-1}$. Każdy wiersz zawiera $n$ liczb i jest permutacją $0,\ldots,n-1$. Pełne przykłady znajdują się w plikach \texttt{raporty/raport1.tex}–\texttt{raporty/raport6.tex}. Są to wyniki kontrolne konstrukcji, a nie pomiary czasu sortowania.
 	
 	\subsection*{Eksperymenty}
-	Sekcję używamy gdy porównywaliśmy dwa lub więcej algorytmów, albo wykonywaliśmy jakies pomiery.
-	
-	Warto dodać jakies wykresy jako obraz, albo tabele z wynikami. 
-	
-	Wszyskie wyniki powinny być opisane/poddane komentarzowi i poddane analizie statystycznej.
+	Nie przeprowadzano porównawczych pomiarów czasu ani eksperymentów z alternatywnymi algorytmami. Liczba wyników rośnie wykładniczo jako $2^{n-1}$, co ogranicza praktyczny rozmiar danych, dla których można wypisać wszystkie permutacje.
 	\newpage
 	\section*{Pełen kod aplikacji}
 \begin{lstlisting}
-Tutaj wklejamy pelen kod. 
+import os
+import sys
+
+if getattr(sys, "frozen", False):
+    root = os.path.dirname(os.path.abspath(sys.executable))
+else:
+    root = os.path.dirname(os.path.abspath(__file__))
+
+input_dir = os.path.join(root, "input")
+output_dir = os.path.join(root, "output")
+
+
+def generate(n):
+    sequences = [[0]]
+
+    for size in range(2, n + 1):
+        mid = size // 2
+        next_sequences = []
+
+        for seq in sequences:
+            first = list(seq)
+            first.insert(mid, size - 1)
+            next_sequences.append(first)
+
+            second = []
+            for value in seq:
+                second.append(value + 1)
+            second.insert(mid, 0)
+            next_sequences.append(second)
+
+        sequences = next_sequences
+
+    return sequences
+
+
+if not os.path.exists(output_dir):
+    os.makedirs(output_dir)
+
+input_files = []
+for filename in os.listdir(input_dir):
+    if filename.startswith("dane") and filename.endswith(".txt"):
+        input_files.append(filename)
+
+input_files.sort()
+
+for filename in input_files:
+    in_path = os.path.join(input_dir, filename)
+    with open(in_path, "r") as f:
+        n = int(f.read().strip())
+
+    index = filename[4:-4]
+    out_path = os.path.join(output_dir, "wynik." + index)
+
+    sequences = generate(n)
+
+    with open(out_path, "w") as f:
+        for seq in sequences:
+            parts = []
+            for number in seq:
+                parts.append(str(number))
+            line = " ".join(parts)
+            f.write(line + "\n")
 \end{lstlisting}
 \end{document}
