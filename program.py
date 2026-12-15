@@ -11,6 +11,7 @@ else:
 input_dir = os.path.join(root, "input")
 output_dir = os.path.join(root, "output")
 
+
 def generate(n):
     sequences = [[0]]
 
@@ -32,6 +33,7 @@ def generate(n):
         sequences = next_sequences
 
     return sequences
+
 
 if not os.path.exists(output_dir):
     os.makedirs(output_dir)
@@ -60,5 +62,5 @@ for filename in input_files:
                 parts.append(str(number))
             line = " ".join(parts)
             f.write(line + "\n")
-            
+
 # [AI] Formatowanie kodu (PEP 8) wykonane przy pomocy AI
