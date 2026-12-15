@@ -1,14 +1,15 @@
 import os
 import sys
 
+# [AI START] Obsługa ścieżki dla wersji .py i .exe (PyInstaller)
 if getattr(sys, "frozen", False):
     root = os.path.dirname(os.path.abspath(sys.executable))
 else:
     root = os.path.dirname(os.path.abspath(__file__))
+# [AI KONIEC]
 
 input_dir = os.path.join(root, "input")
 output_dir = os.path.join(root, "output")
-
 
 def generate(n):
     sequences = [[0]]
@@ -31,7 +32,6 @@ def generate(n):
         sequences = next_sequences
 
     return sequences
-
 
 if not os.path.exists(output_dir):
     os.makedirs(output_dir)
