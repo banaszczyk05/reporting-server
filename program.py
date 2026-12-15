@@ -1,45 +1,61 @@
-from pathlib import Path
-from collections.abc import Iterator
+import os
 import sys
 
+if getattr(sys, "frozen", False):
+    root = os.path.dirname(os.path.abspath(sys.executable))
+else:
+    root = os.path.dirname(os.path.abspath(__file__))
 
-ROOT = Path(sys.executable if getattr(sys, "frozen", False) else __file__).resolve().parent
-INPUT = ROOT / "input"
-OUTPUT = ROOT / "output"
-
-
-def generate(size: int) -> Iterator[list[int]]:
-    if size == 1:
-        yield [0]
-        return
-
-    midpoint = size // 2
-    for sequence in generate(size - 1):
-        yield sequence[:midpoint] + [size - 1] + sequence[midpoint:]
-        shifted = [value + 1 for value in sequence]
-        yield shifted[:midpoint] + [0] + shifted[midpoint:]
+input_dir = os.path.join(root, "input")
+output_dir = os.path.join(root, "output")
 
 
-def main() -> None:
-    inputs = sorted(INPUT.glob("dane*.txt"))
-    if not inputs:
-        raise SystemExit(f"Brak plików {INPUT}/dane*.txt")
+def generate(n):
+    sequences = [[0]]
 
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    for source in inputs:
-        index = source.stem.removeprefix("dane")
-        result_path = OUTPUT / f"wynik.{index}"
-        try:
-            n = int(source.read_text(encoding="utf-8").strip())
-        except (OSError, ValueError) as error:
-            raise SystemExit(f"Nie można odczytać dodatniego n z {source}: {error}") from error
-        if n < 1:
-            raise SystemExit(f"n w {source} musi być dodatnie")
+    for size in range(2, n + 1):
+        mid = size // 2
+        next_sequences = []
 
-        with result_path.open("w", encoding="utf-8") as result:
-            for sequence in generate(n):
-                result.write(" ".join(map(str, sequence)) + "\n")
+        for seq in sequences:
+            first = list(seq)
+            first.insert(mid, size - 1)
+            next_sequences.append(first)
+
+            second = []
+            for value in seq:
+                second.append(value + 1)
+            second.insert(mid, 0)
+            next_sequences.append(second)
+
+        sequences = next_sequences
+
+    return sequences
 
 
-if __name__ == "__main__":
-    main()
+if not os.path.exists(output_dir):
+    os.makedirs(output_dir)
+
+input_files = []
+for filename in os.listdir(input_dir):
+    if filename.startswith("dane") and filename.endswith(".txt"):
+        input_files.append(filename)
+
+input_files.sort()
+
+for filename in input_files:
+    in_path = os.path.join(input_dir, filename)
+    with open(in_path, "r") as f:
+        n = int(f.read().strip())
+    index = filename[4:-4]
+    out_path = os.path.join(output_dir, "wynik." + index)
+
+    sequences = generate(n)
+
+    with open(out_path, "w") as f:
+        for seq in sequences:
+            parts = []
+            for number in seq:
+                parts.append(str(number))
+            line = " ".join(parts)
+            f.write(line + "\n")
