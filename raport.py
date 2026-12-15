@@ -1,44 +1,44 @@
-from pathlib import Path
-import re
+import os
 
-ROOT = Path(__file__).resolve().parent
-INPUT = ROOT / "input"
-OUTPUT = ROOT / "output"
-REPORTS = ROOT / "raporty"
+root = os.path.dirname(os.path.abspath(__file__))
+input_dir = os.path.join(root, "input")
+output_dir = os.path.join(root, "output")
+reports_dir = os.path.join(root, "raporty")
 
-def tex_escape(value: str) -> str:
-    return value.replace("\\", r"\textbackslash{}").replace("_", r"\_").replace("%", r"\%")
+if not os.path.exists(reports_dir):
+    os.makedirs(reports_dir)
 
-def main() -> None:
-    REPORTS.mkdir(exist_ok=True)
-    inputs = sorted(INPUT.glob("dane*.txt"))
-    if not inputs:
-        raise SystemExit("Brak plików input/dane*.txt")
-    for source in inputs:
-        match = re.fullmatch(r"dane(\w+)\.txt", source.name)
-        if not match:
-            continue
-        index = match.group(1)
-        result = OUTPUT / f"wynik.{index}"
-        if not result.is_file():
-            raise SystemExit(f"Brak pliku {result.relative_to(ROOT)}")
-        n = source.read_text(encoding="utf-8").strip()
-        rows = result.read_text(encoding="utf-8").splitlines()
-        body = "\n".join(tex_escape(line) for line in rows)
-        report = rf"""\documentclass[10pt]{{article}}
-\usepackage[margin=1.5cm]{{geometry}}
-\usepackage[T1]{{fontenc}}
-\usepackage[utf8]{{inputenc}}
-\usepackage{{verbatim}}
-\begin{{document}}
-\section*{{Wyniki dla n={tex_escape(n)}}}
-Liczba wygenerowanych permutacji: {len(rows)}.
-\begin{{verbatim}}
-{body}
-\end{{verbatim}}
-\end{{document}}
-"""
-        (REPORTS / f"raport{index}.tex").write_text(report, encoding="utf-8")
+input_files = []
+for filename in os.listdir(input_dir):
+    if filename.startswith("dane") and filename.endswith(".txt"):
+        input_files.append(filename)
 
-if __name__ == "__main__":
-    main()
+input_files.sort()
+
+for filename in input_files:
+    index = filename[4:-4]
+
+    in_path = os.path.join(input_dir, filename)
+    out_path = os.path.join(output_dir, "wynik." + index)
+    report_path = os.path.join(reports_dir, "raport" + index + ".tex")
+
+    with open(in_path, "r", encoding="utf-8") as f:
+        n = f.read().strip()
+
+    with open(out_path, "r", encoding="utf-8") as f:
+        rows = f.read().splitlines()
+
+    with open(report_path, "w", encoding="utf-8") as f:
+        f.write("\\documentclass[10pt]{article}\n")
+        f.write("\\usepackage[margin=1.5cm]{geometry}\n")
+        f.write("\\usepackage[T1]{fontenc}\n")
+        f.write("\\usepackage[utf8]{inputenc}\n")
+        f.write("\\usepackage{verbatim}\n")
+        f.write("\\begin{document}\n")
+        f.write("\\section*{Wyniki dla n=" + n + "}\n")
+        f.write("Liczba wygenerowanych permutacji: " + str(len(rows)) + ".\n")
+        f.write("\\begin{verbatim}\n")
+        for line in rows:
+            f.write(line + "\n")
+        f.write("\\end{verbatim}\n")
+        f.write("\\end{document}\n")
