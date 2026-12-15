@@ -42,3 +42,5 @@ for filename in input_files:
             f.write(line + "\n")
         f.write("\\end{verbatim}\n")
         f.write("\\end{document}\n")
+        
+# [AI] Formatowanie kodu (PEP 8) wykonane przy pomocy AI
