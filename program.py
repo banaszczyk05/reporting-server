@@ -48,7 +48,6 @@ for filename in input_files:
     with open(in_path, "r") as f:
         n = int(f.read().strip())
 
-    # Wyciągnięcie samego numeru z nazwy, np. "dane12.txt" -> "12"
     index = filename[4:-4]
     out_path = os.path.join(output_dir, "wynik." + index)
 
