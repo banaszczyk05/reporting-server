@@ -60,3 +60,5 @@ for filename in input_files:
                 parts.append(str(number))
             line = " ".join(parts)
             f.write(line + "\n")
+            
+# [AI] Formatowanie kodu (PEP 8) wykonane przy pomocy AI
